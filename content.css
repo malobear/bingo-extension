@@ -12,6 +12,16 @@ td.bh-latest {
   animation: bh-pulse 0.8s ease-in-out infinite alternate;
 }
 
+td.bh-line {
+  background: rgba(0, 255, 136, 0.45) !important;
+  outline-color: #00ff88 !important;
+}
+
+table.bh-win {
+  outline: 4px solid #00ff88 !important;
+  box-shadow: 0 0 18px 4px rgba(0, 255, 136, 0.8) !important;
+}
+
 @keyframes bh-pulse {
   from { box-shadow: 0 0 0 rgba(255, 45, 85, 0); }
   to   { box-shadow: 0 0 10px 3px rgba(255, 45, 85, 0.9); }
@@ -33,3 +43,6 @@ td.bh-latest {
 
 #bh-panel label { display: block; cursor: pointer; }
 #bh-panel .bh-stat { margin-top: 4px; color: #ccc; }
+#bh-panel .bh-stage { margin-top: 4px; }
+#bh-panel .bh-win-msg { color: #00ff88; font-weight: 700; }
+#bh-panel.bh-won { border-color: #00ff88; box-shadow: 0 0 12px rgba(0, 255, 136, 0.8); }
