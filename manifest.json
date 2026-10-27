@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Bingo Helper",
+  "version": "1.0.0",
+  "description": "Highlights (and optionally auto-marks) called numbers on bingo.gamba.pro cards.",
+  "content_scripts": [
+    {
+      "matches": ["https://bingo.gamba.pro/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
