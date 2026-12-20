@@ -64,3 +64,7 @@ Click **Remove** on Lucky Dauber in `chrome://extensions`, then delete the folde
 - It only runs on bingo.gamba.pro, collects nothing and sends nothing anywhere.
 - Check that your game's host is fine with helpers, especially auto-daub, before using it.
 - The screenshots above come from a demo page (`docs/demo.html`) with the extension running on it, not from a real game.
+
+## License
+
+[MIT](LICENSE): free to use, share and modify.
