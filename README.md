@@ -2,37 +2,65 @@
 
 # Lucky Dauber
 
-A small Chrome extension that keeps an eye on your bingo cards on **bingo.gamba.pro** so you don't miss a number.
+A small Chrome extension that keeps an eye on your bingo cards on **bingo.gamba.pro** so you don't miss a number, and tells you how close every card is to winning.
 
-- **Highlights every called number** on all your cards. The newest call pulses in red.
-- **Auto-daub** (optional): stamps called numbers for you, retrying if the game misses a click and never un-stamping a square.
-- **Shows how close each card is**: the FREE square turns into a counter.
-  - grey = 3+ to go · orange = 2 away · pulsing red = **1 away** · green = **BINGO**
-- **Points at the winning number**: if one number would finish a line, that square gets a pulsing cyan box, and the panel says *"Wins now with: 61 (card 9)"*.
-- **Knows the stages**: One Line, Two Lines and Full Board, and beeps when you have a winner.
-- **Chaos Mode friendly**: works however the board reshuffles, and tracks your best **column** (numbers only move up and down within their column, so columns are the progress that sticks).
+![Lucky Dauber highlighting called numbers and showing how close each card is](docs/screenshots/near.png)
 
-## Install (takes a minute)
+## What it does
 
-Lucky Dauber isn't on the Chrome Web Store, so you load it yourself:
+- **Highlights every called number** on all your cards in yellow. The newest call glows red.
+- **Shows how close each card is.** Each card's FREE square becomes a counter of how many numbers it still needs:
+  - grey = 3 or more to go
+  - orange = 2 away
+  - pulsing red = **1 away**
+  - green = **BINGO**
+- **Points at the winning number.** If one number would finish a line, that square gets a pulsing cyan box, and the panel says *"Wins now with: 70 (card 1)"*.
+- **Auto-daub** (optional): stamps called numbers for you. It retries if the game misses a click and never un-stamps a square.
+- **Knows the stages**: One Line, Two Lines and Full Board. It glows green and beeps when you have a winner:
 
-1. Download this folder and unzip it somewhere you'll keep it (Chrome runs it from there).
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and pick the unzipped folder (the one with `manifest.json` in it).
-5. Open your bingo game. The Lucky Dauber panel appears in the bottom-left corner.
+![A winning card glowing green, with BINGO in its FREE square and "claim it!" in the panel](docs/screenshots/win.png)
 
-**Updating:** replace the folder's files with the new version, click the ↻ reload icon on Lucky Dauber in `chrome://extensions`, then refresh the game page.
+- **Chaos Mode friendly.** It keeps up however the board reshuffles, and tracks your best **column**. Numbers only move up and down within their own column, so column progress is the progress that sticks.
+
+## Install
+
+Lucky Dauber isn't on the Chrome Web Store, so you add it to Chrome yourself. It takes about a minute and works in Chrome, Edge, Brave and other Chromium browsers.
+
+1. **Download it.** On this GitHub page, click the green **Code** button, then **Download ZIP**.
+2. **Unzip it** somewhere you'll keep it, like `Documents\Lucky Dauber`. Chrome runs the extension from this folder, so don't delete it afterwards.
+3. **Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter. In Edge it's `edge://extensions`.
+4. **Turn on Developer mode** with the switch in the top-right corner. In Edge it's in the left sidebar.
+5. **Click "Load unpacked"** and select the unzipped folder: the one that has `manifest.json` directly inside it. With GitHub's ZIP, that's usually a folder called `bingo-extension-main`.
+6. **Pin it (optional).** Click the puzzle-piece icon in the toolbar and pin **Lucky Dauber** so you can see it's installed.
+7. **Open your bingo game** (refresh the page if it was already open). The Lucky Dauber panel appears in the bottom-left corner.
+
+> Chrome may show a "developer mode extensions" notice when it starts. That's normal for extensions installed this way. Just close it.
+
+### Updating
+
+1. Download the new ZIP and replace the files in your Lucky Dauber folder with the new ones.
+2. Go to `chrome://extensions` and click the **↻ reload** icon on Lucky Dauber.
+3. Refresh the game page.
+
+### Uninstalling
+
+Click **Remove** on Lucky Dauber in `chrome://extensions`, then delete the folder.
 
 ## Using it
 
-- Tick **Auto-daub called numbers** in the panel to have it stamp for you. Use it in **one tab only**.
-- Leave it unticked if you'd rather daub yourself. The highlights and counters still work.
-- When you see the green **BINGO!**, hit the game's BINGO button. Lucky Dauber won't claim for you.
+- **Auto-daub:** tick **Auto-daub called numbers** in the panel to have it stamp for you. Have it on in **one tab only**, so two tabs don't both click the same square.
+- **Daubing yourself?** Leave it unticked. The highlights, counters and winning-number hints still work.
+- **Winning:** when the panel shows the green **BINGO!**, press the game's own BINGO button. Lucky Dauber never claims for you.
+
+## Troubleshooting
+
+- **No panel in the bottom-left?** Make sure the extension is switched on in `chrome://extensions`, then refresh the game page.
+- **Panel shows but nothing highlights?** Wait for the first number to be called. If it still doesn't work, the site may have changed its layout. Tell whoever sent you this.
+- **Changes not showing after an update?** You need to both reload the extension and refresh the game page.
 
 ## Good to know
 
 - Lucky Dauber is a fan-made helper. It isn't made by, or affiliated with, the bingo site.
 - It only runs on bingo.gamba.pro, collects nothing and sends nothing anywhere.
-- Check that your game's host is fine with helpers, especially auto-daub, before you use it.
-- If the site changes its layout, things may stop lining up. Tell the person who sent you this.
+- Check that your game's host is fine with helpers, especially auto-daub, before using it.
+- The screenshots above come from a demo page (`docs/demo.html`) with the extension running on it, not from a real game.
