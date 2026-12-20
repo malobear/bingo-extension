@@ -26,11 +26,11 @@ A small Chrome extension that keeps an eye on your bingo cards on **bingo.gamba.
 
 Lucky Dauber isn't on the Chrome Web Store, so you add it to Chrome yourself. It takes about a minute and works in Chrome, Edge, Brave and other Chromium browsers.
 
-1. **Download it.** On this GitHub page, click the green **Code** button, then **Download ZIP**.
+1. **Download it.** Go to the [latest release](https://github.com/malobear/bingo-extension/releases/latest) and download **`lucky-dauber-v….zip`** under *Assets*.
 2. **Unzip it** somewhere you'll keep it, like `Documents\Lucky Dauber`. Chrome runs the extension from this folder, so don't delete it afterwards.
 3. **Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter. In Edge it's `edge://extensions`.
 4. **Turn on Developer mode** with the switch in the top-right corner. In Edge it's in the left sidebar.
-5. **Click "Load unpacked"** and select the unzipped folder: the one that has `manifest.json` directly inside it. With GitHub's ZIP, that's usually a folder called `bingo-extension-main`.
+5. **Click "Load unpacked"** and select the unzipped **`lucky-dauber`** folder: the one that has `manifest.json` directly inside it.
 6. **Pin it (optional).** Click the puzzle-piece icon in the toolbar and pin **Lucky Dauber** so you can see it's installed.
 7. **Open your bingo game** (refresh the page if it was already open). The Lucky Dauber panel appears in the bottom-left corner.
 
@@ -38,7 +38,7 @@ Lucky Dauber isn't on the Chrome Web Store, so you add it to Chrome yourself. It
 
 ### Updating
 
-1. Download the new ZIP and replace the files in your Lucky Dauber folder with the new ones.
+1. Download the new ZIP from the [latest release](https://github.com/malobear/bingo-extension/releases/latest) and replace the files in your Lucky Dauber folder with the new ones.
 2. Go to `chrome://extensions` and click the **↻ reload** icon on Lucky Dauber.
 3. Refresh the game page.
 
