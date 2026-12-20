@@ -52,10 +52,10 @@
     near: [4, 19, 33, 52, 12, 27, 48, 66, 9, 41, 64, 21, 3, 7],
     win: [4, 19, 33, 52, 12, 27, 48, 66, 9, 41, 64, 21, 3, 7, 11, 53],
   }[scene];
-  const L = (n) => "SPICE"[Math.floor((n - 1) / 15)];
+  const L = (n) => "BINGO"[Math.floor((n - 1) / 15)];
 
   document.getElementById("cards").innerHTML = CARDS.map((g) =>
-    `<div class="card"><h3>${[..."SPICE"].map((c) => `<span>${c}</span>`).join("")}</h3><table>` +
+    `<div class="card"><h3>${[..."BINGO"].map((c) => `<span>${c}</span>`).join("")}</h3><table>` +
     g.map((row) => "<tr>" + row.map((n) => `<td>${n || "FREE"}</td>`).join("") + "</tr>").join("") +
     "</table></div>").join("");
   document.getElementById("calledListItems").innerHTML = CALLS.map((n, i) =>
