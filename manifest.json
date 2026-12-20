@@ -1,14 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "Bingo Helper",
-  "version": "1.0.0",
-  "description": "Highlights (and optionally auto-marks) called numbers on bingo.gamba.pro cards.",
+  "name": "Lucky Dauber",
+  "short_name": "Lucky Dauber",
+  "version": "1.1.0",
+  "description": "Your bingo sidekick: highlights called numbers, auto-daubs your cards, and shows how close every card is to winning.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Lucky Dauber",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["https://bingo.gamba.pro/*"],
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon32.png"],
+      "matches": ["https://bingo.gamba.pro/*"]
     }
   ]
 }

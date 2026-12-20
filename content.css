@@ -17,6 +17,49 @@ td.bh-line {
   outline-color: #00ff88 !important;
 }
 
+/* A line that is one number away: orange ring on its cells. */
+td.bh-near {
+  box-shadow: inset 0 0 0 3px #ff8c00 !important;
+}
+
+/* The number that would finish it: bright dashed cyan box, pulsing. */
+td.bh-need {
+  outline: 3px dashed #00e5ff !important;
+  outline-offset: -3px;
+  background: rgba(0, 229, 255, 0.3) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  animation: bh-need-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes bh-need-pulse {
+  from { background: rgba(0, 229, 255, 0.15); }
+  to   { background: rgba(0, 229, 255, 0.55); }
+}
+
+/* "Needs N" drawn over the card's FREE square: grey = far, orange = 2, red = 1 away, green = won. */
+td[data-bh-need] {
+  position: relative !important;
+}
+td[data-bh-need]::after {
+  content: attr(data-bh-need);
+  position: absolute;
+  inset: 2px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  pointer-events: none;
+  font: 800 18px/1 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(60, 60, 70, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+td[data-bh-level="warm"]::after { background: rgba(199, 119, 0, 0.95); }
+td[data-bh-level="hot"]::after  { background: rgba(224, 0, 42, 0.95); animation: bh-pulse 0.8s ease-in-out infinite alternate; }
+td[data-bh-level="win"]::after  { background: rgba(0, 168, 90, 0.95); font-size: 10px; }
+
 table.bh-win {
   outline: 4px solid #00ff88 !important;
   box-shadow: 0 0 18px 4px rgba(0, 255, 136, 0.8) !important;
@@ -32,17 +75,23 @@ table.bh-win {
   bottom: 12px;
   left: 12px;
   z-index: 2147483647;
-  background: rgba(20, 20, 30, 0.92);
+  background: rgba(21, 7, 34, 0.94);
   color: #fff;
   font: 12px/1.4 system-ui, sans-serif;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid #555;
+  border: 1px solid #5a2a7a;
   min-width: 170px;
 }
 
+#bh-panel .bh-brand { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+#bh-panel .bh-brand img { width: 20px; height: 20px; border-radius: 5px; }
+#bh-panel .bh-brand strong { font-size: 14px; font-weight: 800; }
+#bh-panel .bh-brand strong span { color: #ff3358; }
 #bh-panel label { display: block; cursor: pointer; }
 #bh-panel .bh-stat { margin-top: 4px; color: #ccc; }
 #bh-panel .bh-stage { margin-top: 4px; }
+#bh-panel .bh-near-msg { color: #00e5ff; font-weight: 700; font-size: 14px; max-width: 280px; }
+#bh-panel .bh-col { color: #ccc; }
 #bh-panel .bh-win-msg { color: #00ff88; font-weight: 700; }
 #bh-panel.bh-won { border-color: #00ff88; box-shadow: 0 0 12px rgba(0, 255, 136, 0.8); }

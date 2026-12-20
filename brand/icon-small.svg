@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Simplified mark for 16/32 px: no grid, no drips, bigger star. -->
+  <rect x="0" y="0" width="32" height="32" rx="7" fill="#2c1044"/>
+  <circle cx="16" cy="16.5" r="12.5" fill="#ff3358"/>
+  <path fill="#ffffff" d="M16 7.5 L18.4 13.2 L24.5 13.6 L19.8 17.6 L21.3 23.6 L16 20.3 L10.7 23.6 L12.2 17.6 L7.5 13.6 L13.6 13.2 Z"/>
+</svg>
