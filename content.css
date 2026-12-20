@@ -40,6 +40,7 @@ td.bh-need {
 /* "Needs N" drawn over the card's FREE square: grey = far, orange = 2, red = 1 away, green = won. */
 td[data-bh-need] {
   position: relative !important;
+  color: transparent !important; /* hide the "FREE" text under the counter */
 }
 td[data-bh-need]::after {
   content: attr(data-bh-need);
@@ -53,12 +54,12 @@ td[data-bh-need]::after {
   pointer-events: none;
   font: 800 18px/1 system-ui, sans-serif;
   color: #fff;
-  background: rgba(60, 60, 70, 0.9);
+  background: rgb(60, 60, 70);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
-td[data-bh-level="warm"]::after { background: rgba(199, 119, 0, 0.95); }
-td[data-bh-level="hot"]::after  { background: rgba(224, 0, 42, 0.95); animation: bh-pulse 0.8s ease-in-out infinite alternate; }
-td[data-bh-level="win"]::after  { background: rgba(0, 168, 90, 0.95); font-size: 10px; }
+td[data-bh-level="warm"]::after { background: rgb(199, 119, 0); }
+td[data-bh-level="hot"]::after  { background: rgb(224, 0, 42); animation: bh-pulse 0.8s ease-in-out infinite alternate; }
+td[data-bh-level="win"]::after  { background: rgb(0, 168, 90); font-size: 10px; }
 
 table.bh-win {
   outline: 4px solid #00ff88 !important;

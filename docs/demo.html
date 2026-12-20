@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  Demo page for README screenshots. It mimics just enough of a bingo game page
+  (cards, called-number list, last ball, current stage) for the real content.js /
+  content.css to run on it. Pick a scene with ?scene=near (default) or ?scene=win.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lucky Dauber demo</title>
+<link rel="stylesheet" href="../content.css">
+<style>
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 30% 20%, #3a1650, #12061d 70%);
+         font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+  .wrap { display: flex; gap: 28px; padding: 28px 28px 28px 250px; align-items: flex-start; }
+  .side { position: absolute; left: 28px; top: 28px; width: 190px; }
+  .box { background: rgba(0,0,0,.35); border: 1px solid #4b2366; border-radius: 12px; padding: 12px; margin-bottom: 14px; text-align: center; }
+  .box .lbl { font-size: 11px; letter-spacing: 2px; color: #b9a3cc; }
+  #ballNumber { font-size: 56px; font-weight: 800; line-height: 1.1; }
+  #stageValue { font-weight: 700; color: #ffd36b; }
+  #calledListItems { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 6px; }
+  .called-list-chip { background: #5a2a7a; border-radius: 10px; padding: 2px 7px; font-size: 11px; }
+  .order-num { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, auto); gap: 22px; }
+  .card { background: linear-gradient(#7a3d14, #4a230a); border-radius: 14px; padding: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  .card h3 { margin: 0 0 6px; display: flex; justify-content: space-around; font: 800 24px/1 Georgia, serif; color: #fbe7c6; }
+  table { border-collapse: separate; border-spacing: 4px; }
+  td { width: 44px; height: 44px; text-align: center; font-weight: 700; font-size: 17px; color: #fff;
+       background: #1e0d0d; border: 1px solid #b05a7a; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="side">
+  <div class="box" id="currentStage"><div class="lbl">Current Stage</div><div id="stageValue">One Line</div></div>
+  <div class="box"><div class="lbl">LAST CALLED</div><span id="ballNumber"></span></div>
+  <div class="box" id="calledNumbersBox"><div class="lbl">CALLED</div><span id="calledListItems"></span></div>
+</div>
+<div class="wrap"><div class="cards" id="cards"></div></div>
+
+<script>
+  // Stand-in for the extension API used by the panel's logo.
+  window.chrome = window.chrome || {};
+  chrome.runtime = chrome.runtime || { getURL: (p) => "../" + p };
+
+  const scene = new URLSearchParams(location.search).get("scene") || "near";
+  const CARDS = [
+    [[4, 19, 33, 52, 70], [9, 22, 38, 48, 66], [12, 27, 0, 55, 61], [2, 17, 41, 59, 74], [14, 30, 44, 47, 68]],
+    [[7, 16, 31, 49, 63], [3, 24, 36, 57, 72], [11, 21, 0, 53, 64], [5, 29, 41, 46, 69], [13, 26, 35, 60, 75]],
+    [[1, 20, 34, 50, 62], [8, 25, 40, 58, 71], [6, 18, 0, 51, 65], [10, 28, 43, 56, 73], [15, 23, 39, 54, 67]],
+  ];
+  const CALLS = {
+    near: [4, 19, 33, 52, 12, 27, 48, 66, 9, 41, 64, 21, 3, 7],
+    win: [4, 19, 33, 52, 12, 27, 48, 66, 9, 41, 64, 21, 3, 7, 11, 53],
+  }[scene];
+  const L = (n) => "SPICE"[Math.floor((n - 1) / 15)];
+
+  document.getElementById("cards").innerHTML = CARDS.map((g) =>
+    `<div class="card"><h3>${[..."SPICE"].map((c) => `<span>${c}</span>`).join("")}</h3><table>` +
+    g.map((row) => "<tr>" + row.map((n) => `<td>${n || "FREE"}</td>`).join("") + "</tr>").join("") +
+    "</table></div>").join("");
+  document.getElementById("calledListItems").innerHTML = CALLS.map((n, i) =>
+    `<span class="called-list-chip"><span class="order-num">${i + 1}.</span><span class="called-num">${L(n)}${n}</span></span>`).join("");
+  document.getElementById("ballNumber").textContent = CALLS[CALLS.length - 1];
+</script>
+<script src="../content.js"></script>
+</body>
+</html>
