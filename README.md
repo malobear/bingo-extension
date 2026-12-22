@@ -1,8 +1,8 @@
 <p align="center"><img src="brand/logo.png" alt="Lucky Dauber — your bingo sidekick" width="480"></p>
 
-# Lucky Dauber
+# Lucky Dauber: FFXIV venue bingo helper
 
-**Lucky Dauber is a free, open-source bingo helper extension for [bingo.gamba.pro](https://bingo.gamba.pro).** It highlights called numbers, can auto-daub your cards, and shows how close every card is to bingo, so you never miss a number. Works in Chrome, Edge, Brave and other Chromium browsers.
+**Lucky Dauber is a free, open-source bingo helper for Final Fantasy XIV (FFXIV) venue nights on [bingo.gamba.pro](https://bingo.gamba.pro).** It highlights called numbers, can auto-daub your cards, and shows how close every card is to bingo, so you never miss a number while you're chatting, dancing or tending the bar. Works in Chrome, Edge, Brave and other Chromium browsers.
 
 **[Download the latest release](https://github.com/malobear/lucky-dauber/releases/latest)** · [Install guide](#install)
 
@@ -62,7 +62,7 @@ Click **Remove** on Lucky Dauber in `chrome://extensions`, then delete the folde
 
 ## Good to know
 
-- Lucky Dauber is a fan-made helper. It isn't made by, or affiliated with, the bingo site.
+- Lucky Dauber is a fan-made helper. It isn't made by, or affiliated with, the bingo site, any FFXIV venue, or Square Enix. FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.
 - It only runs on bingo.gamba.pro, collects nothing and sends nothing anywhere.
 - Check that your game's host is fine with helpers, especially auto-daub, before using it.
 - The screenshots above come from a demo page (`docs/demo.html`) with the extension running on it, not from a real game.
