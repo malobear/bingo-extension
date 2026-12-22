@@ -2,7 +2,9 @@
 
 # Lucky Dauber
 
-A small Chrome extension that keeps an eye on your bingo cards on **bingo.gamba.pro** so you don't miss a number, and tells you how close every card is to winning.
+**Lucky Dauber is a free, open-source bingo helper extension for [bingo.gamba.pro](https://bingo.gamba.pro).** It highlights called numbers, can auto-daub your cards, and shows how close every card is to bingo, so you never miss a number. Works in Chrome, Edge, Brave and other Chromium browsers.
+
+**[Download the latest release](https://github.com/malobear/lucky-dauber/releases/latest)** · [Install guide](#install)
 
 ![Lucky Dauber highlighting called numbers and showing how close each card is](docs/screenshots/near.png)
 
@@ -26,7 +28,7 @@ A small Chrome extension that keeps an eye on your bingo cards on **bingo.gamba.
 
 Lucky Dauber isn't on the Chrome Web Store, so you add it to Chrome yourself. It takes about a minute and works in Chrome, Edge, Brave and other Chromium browsers.
 
-1. **Download it.** Go to the [latest release](https://github.com/malobear/bingo-extension/releases/latest) and download **`lucky-dauber-v….zip`** under *Assets*.
+1. **Download it.** Go to the [latest release](https://github.com/malobear/lucky-dauber/releases/latest) and download **`lucky-dauber-v….zip`** under *Assets*.
 2. **Unzip it** somewhere you'll keep it, like `Documents\Lucky Dauber`. Chrome runs the extension from this folder, so don't delete it afterwards.
 3. **Open the extensions page.** Type `chrome://extensions` in the address bar and press Enter. In Edge it's `edge://extensions`.
 4. **Turn on Developer mode** with the switch in the top-right corner. In Edge it's in the left sidebar.
@@ -38,7 +40,7 @@ Lucky Dauber isn't on the Chrome Web Store, so you add it to Chrome yourself. It
 
 ### Updating
 
-1. Download the new ZIP from the [latest release](https://github.com/malobear/bingo-extension/releases/latest) and replace the files in your Lucky Dauber folder with the new ones.
+1. Download the new ZIP from the [latest release](https://github.com/malobear/lucky-dauber/releases/latest) and replace the files in your Lucky Dauber folder with the new ones.
 2. Go to `chrome://extensions` and click the **↻ reload** icon on Lucky Dauber.
 3. Refresh the game page.
 
